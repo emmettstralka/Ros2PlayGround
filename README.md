@@ -1,44 +1,30 @@
-# ROS 2 + Gazebo on Windows (WSL2) — Ready
+# ROS 2 Playground (WSL2)
 
-## What's installed
-- **WSL2** + **Ubuntu 22.04**
-- **ROS 2 Humble Desktop** (includes RViz)
-- **Gazebo** (Classic + ros_gz / Gazebo Fortress bridge)
-- Linux user: **semme** (default)
-- Workspace: `~/ros2_ws`
+## Installed
+- WSL2 + Ubuntu 22.04
+- ROS 2 Humble Desktop + Gazebo / ros_gz
+- Linux user: `semme` · workspace: `~/ros2_ws`
 
-## How to use daily
-1. Open **Ubuntu 22.04** from the Start menu, or in PowerShell/Cursor run: `wsl`
-2. ROS loads automatically in new terminals
-3. Keep projects in `~/ros2_ws` (not under `/mnt/c/...`)
+## Projects
+- [`open_manipulator_x_code/`](open_manipulator_x_code/) — ROBOTIS OpenMANIPULATOR-X MoveIt demo
+- [`panda_arm_code/`](panda_arm_code/) — Franka Panda MoveIt demo
 
-## Quick tests
-
-Talker (terminal 1):
+## Daily use
 ```bash
-ros2 run demo_nodes_cpp talker
+wsl -d Ubuntu-22.04
+# or: open Ubuntu 22.04 from the Start menu
 ```
 
-Listener (terminal 2):
+Keep built packages under `~/ros2_ws` (not on `/mnt/c/...`).
+
+## Quick ROS test
 ```bash
+ros2 run demo_nodes_cpp talker
+# other terminal:
 ros2 run demo_nodes_py listener
 ```
 
-Gazebo (new Fortress/Harmonic-style CLI via ros_gz):
-```bash
-ros2 launch ros_gz_sim_demos diff_drive.launch.py
-```
-
-Or classic Gazebo:
-```bash
-gazebo
-```
-
-## Optional: set a Linux password
-```bash
-passwd
-```
-
-## Notes
-- You stay on Windows; Ubuntu is just an app
-- If Gazebo window does not appear, tell me — we can fix WSLg/display next
+## Setup scripts (only if reinstalling)
+- `setup-wsl.ps1` — enable WSL2 / Ubuntu (run elevated once)
+- `install-ros2-humble.sh` — install ROS 2 Humble + Gazebo inside Ubuntu
+- `run-robot-sim.sh` — launch the Gazebo diff-drive demo
